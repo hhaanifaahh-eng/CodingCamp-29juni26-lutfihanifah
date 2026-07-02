@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Life Dashboard</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Inline theme pre-loader: reads saved theme and sets data-theme on <html>
+         before the page renders to prevent a flash of incorrect theme (FOUC) -->
+    <script>
+      (function () {
+        var t = localStorage.getItem('ld_theme');
+        if (t === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+      })();
+    </script>
+  </head>
+  <body>
+    <!-- Top navigation bar -->
+    <nav class="topbar">
+      <span class="app-title">Life Dashboard</span>
+      <button id="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </nav>
+
+    <!-- Main dashboard grid containing all four widgets -->
+    <main class="dashboard-grid">
+
+      <!-- Greeting Widget -->
+      <section class="widget" id="greeting-widget">
+        <div class="greeting-info">
+          <p id="greeting-time"></p>
+          <p id="greeting-date"></p>
+          <h1 id="greeting-text"></h1>
+        </div>
+        <div class="greeting-name-section">
+          <span class="greeting-name-label">Your Name</span>
+          <form id="name-form">
+            <input
+              id="name-input"
+              type="text"
+              placeholder="Enter your name"
+              aria-label="Your name"
+            />
+            <button type="submit" aria-label="Save name">Save</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Pomodoro Timer Widget -->
+      <section class="widget" id="timer-widget">
+        <span class="widget-label">Focus Timer</span>
+        <div id="timer-display">25:00</div>
+        <div class="timer-controls">
+          <button id="timer-start" aria-label="Start timer">Start</button>
+          <button id="timer-stop" aria-label="Stop timer">Stop</button>
+          <button id="timer-reset" aria-label="Reset timer">Reset</button>
+        </div>
+        <form id="timer-config-form">
+          <input
+            id="timer-duration-input"
+            type="number"
+            min="1"
+            placeholder="Minutes"
+            aria-label="Timer duration in minutes"
+          />
+          <button type="submit" aria-label="Set timer duration">Set</button>
+        </form>
+      </section>
+
+      <!-- To-Do List Widget -->
+      <section class="widget" id="todo-widget">
+        <span class="widget-label">To-Do</span>
+        <form id="todo-form">
+          <input
+            id="todo-input"
+            type="text"
+            placeholder="Add a task…"
+            aria-label="New task description"
+          />
+          <button type="submit" aria-label="Add task">Add</button>
+        </form>
+        <ul id="todo-list"></ul>
+      </section>
+
+      <!-- Quick Links Widget -->
+      <section class="widget" id="links-widget">
+        <div class="links-add-section">
+          <span class="widget-label">Quick Links</span>
+          <form id="links-form">
+            <input
+              id="link-name-input"
+              type="text"
+              placeholder="Name"
+              aria-label="Link name"
+            />
+            <input
+              id="link-url-input"
+              type="url"
+              placeholder="https://..."
+              aria-label="Link URL"
+            />
+            <button type="submit" aria-label="Add link">Add Link</button>
+          </form>
+        </div>
+        <div id="links-grid"></div>
+      </section>
+
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
